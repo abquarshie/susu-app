@@ -39,7 +39,7 @@ export function SharePanel({ messages }: { messages: Message[] }) {
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Message">
             {groups.map((g) => (
               <button key={g} type="button" aria-pressed={group === g} onClick={() => { setGroup(g); setIdx(0); }}
-                className="min-h-9 cursor-pointer rounded-full border border-line bg-surface px-3 py-1 text-[13px] font-medium transition-colors hover:bg-subtle aria-pressed:border-brand aria-pressed:bg-brand-soft aria-pressed:text-brand-ink">
+                className="min-h-9 cursor-pointer rounded-full border-0 bg-fill px-3.5 py-1 text-[13px] font-medium transition-colors active:opacity-60 aria-pressed:bg-brand aria-pressed:text-on-brand">
                 {g}
               </button>
             ))}
@@ -71,7 +71,7 @@ export function SharePanel({ messages }: { messages: Message[] }) {
           <h2 className="section-title">Preview</h2>
           <span className="section-aside">{msg.text.length.toLocaleString("en-US")} characters</span>
         </div>
-        <div className="rounded-2xl bg-subtle p-3 md:p-4">
+        <div className="rounded-[12px] bg-bg p-3 md:p-4">
           <pre className="bubble">{msg.text}</pre>
         </div>
       </section>

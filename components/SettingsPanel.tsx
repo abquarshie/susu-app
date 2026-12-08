@@ -6,6 +6,7 @@ import {
 import { fmtNum, formatDate, parseIsoDay, parseNames, waNumber } from "@/lib/format";
 import { orderChanges } from "@/lib/model";
 import type { View } from "@/lib/view";
+import { ThemePicker } from "./Theme";
 import { Dialog, DialogButtons } from "./Dialog";
 import { Icon } from "./icons";
 import { useAction, useToast } from "./Toaster";
@@ -261,7 +262,7 @@ function Cycles({ view, base, past }: { view: View; base: number; past: PastCycl
         <>
           <SubHead title="Earlier cycles" />
           {past.map((c) => (
-            <details key={c.number} className="rounded-2xl bg-subtle p-3.5">
+            <details key={c.number} className="rounded-[12px] bg-bg p-3.5">
               <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2">
                 <span className="font-semibold">Cycle {c.number} · {c.start} to {c.end}</span>
                 <span className="num text-xs text-muted">collected GHS {fmtNum(c.collected)} · paid out GHS {fmtNum(c.paidOut)}</span>
@@ -349,13 +350,15 @@ function Account({ view, who }: { view: View; who: string }) {
   const { run, pending } = useAction();
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-subtle p-3.5">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bg p-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar name={who} />
           <div className="min-w-0"><div className="truncate font-semibold">Signed in as {who}</div><div className="caption">Revision {view.rev}</div></div>
         </div>
         <form action={signOut}><button className="btn"><Icon name="logout" />Sign out</button></form>
       </div>
+      <SubHead title="Appearance" text="Auto follows your phone's light or dark setting. Your choice is saved on this device." />
+      <ThemePicker className="sm:max-w-sm" />
       <SubHead title="Change passcode" text="Shared by every admin. At least 8 characters." />
       <div className="form-grid three">
         <label className="field"><span>Current passcode</span><input className="input" type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} /></label>
@@ -373,7 +376,7 @@ function Account({ view, who }: { view: View; who: string }) {
 function SubHead({ title, text }: { title: string; text?: string }) {
   return (
     <div>
-      <h2 className="m-0 text-base font-semibold">{title}</h2>
+      <h2 className="m-0 text-[17px] font-semibold">{title}</h2>
       {text && <p className="caption mt-1">{text}</p>}
     </div>
   );

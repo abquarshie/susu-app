@@ -3,6 +3,7 @@ import { currentAdmin, loadGroup } from "@/lib/data";
 import { formatShort } from "@/lib/format";
 import { Icon } from "@/components/icons";
 import { SideNav, TabBar } from "@/components/Nav";
+import { ThemePicker, ThemeToggle } from "@/components/Theme";
 import { Avatar, Bar } from "@/components/ui";
 import { WhatsNew } from "@/components/WhatsNew";
 
@@ -21,7 +22,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <aside className="sticky top-0 hidden h-dvh flex-col gap-5 border-r border-line bg-surface px-3 py-5 md:flex">
         <div className="px-2">{brand}</div>
         <SideNav />
-        <div className="mx-1 rounded-2xl bg-subtle p-3.5">
+        <div className="mx-1 rounded-[14px] bg-bg p-3.5">
           <div className="flex items-baseline justify-between text-xs font-semibold">
             <span>Week {g.week} of {g.weeks}</span>
             <span className="text-muted">{Math.round((g.week / g.weeks) * 100)}%</span>
@@ -29,7 +30,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <div className="mt-2"><Bar pct={(g.week / g.weeks) * 100} label="Cycle progress" /></div>
           <div className="mt-2 text-xs text-muted">{range}</div>
         </div>
-        <div className="mt-auto border-t border-line pt-4">
+        <div className="mt-auto grid gap-3 border-t border-line pt-4">
+          <ThemePicker compact />
           <div className="flex items-center gap-2.5 px-1">
             <Avatar name={who} />
             <div className="min-w-0">
@@ -38,15 +40,18 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </div>
           </div>
           <form action={signOut}>
-            <button className="btn ghost mt-2" type="submit"><Icon name="logout" /> Sign out</button>
+            <button className="btn ghost" type="submit"><Icon name="logout" /> Sign out</button>
           </form>
         </div>
       </aside>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-bg/85 px-4 pt-[calc(.75rem+env(safe-area-inset-top))] pb-3 backdrop-blur-lg md:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line/70 bg-bar px-4 pt-[calc(.6rem+env(safe-area-inset-top))] pb-2.5 backdrop-blur-xl backdrop-saturate-150 md:hidden">
           {brand}
-          <span className="pill accent">Week {g.week} of {g.weeks}</span>
+          <div className="flex items-center gap-2">
+            <span className="pill accent">Week {g.week} of {g.weeks}</span>
+            <ThemeToggle />
+          </div>
         </header>
         <main className="mx-auto w-full max-w-6xl px-4 pt-5 pb-28 md:px-8 md:pt-9 md:pb-16">{children}</main>
       </div>

@@ -57,7 +57,7 @@ export default async function OverviewPage() {
         </div>
 
         <div className="mt-5 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
-          <Link href="/record" className="btn border-white bg-white text-[#0a1a4a] hover:bg-white/90">
+          <Link href="/record" className="btn border-white bg-white text-[#0a5ce0] hover:bg-white/90">
             <Icon name="add" /><span className="max-sm:hidden">Record week {Math.max(1, g.week)}</span><span className="sm:hidden">Record</span>
           </Link>
           <CountCashButton rev={g.rec.settings.rev} cashHeld={g.cashHeld}

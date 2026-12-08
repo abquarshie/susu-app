@@ -26,7 +26,7 @@ export function MemberDetails({ members, payments }: { members: Row[]; payments:
           </select>
         </label>
       </div>
-      <div className="grid grid-cols-3 gap-2 rounded-2xl bg-subtle p-3 md:gap-4 md:p-4">
+      <div className="grid grid-cols-3 gap-2 rounded-[12px] bg-bg p-3 md:gap-4 md:p-4">
         <div className="min-w-0"><div className="text-xs text-muted">Paid to date</div><div className="num truncate text-base font-bold md:text-xl">GHS {fmtNum(m.paidTotal)}</div></div>
         <div className="min-w-0"><div className="text-xs text-muted">Outstanding</div><div className={`num truncate text-base font-bold md:text-xl${m.owing > 0 ? " text-out" : ""}`}>GHS {fmtNum(m.owing)}</div></div>
         <div className="min-w-0" title={`${m.turn} · pool GHS ${fmtNum(m.pool)}`}><div className="text-xs text-muted">Collects</div><div className="truncate text-base font-bold md:text-xl">{m.collects}</div></div>

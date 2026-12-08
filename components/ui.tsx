@@ -27,7 +27,7 @@ export function Kpi({ label, value, foot, tone, icon }: {
   label: string; value: string; foot?: ReactNode; tone?: "in" | "out"; icon?: ReactNode;
 }) {
   return (
-    <div className="min-w-0 rounded-2xl border border-line bg-surface p-3.5 shadow-soft md:p-4">
+    <div className="min-w-0 rounded-[14px] bg-surface p-3.5 md:p-4">
       <div className="flex items-center justify-between gap-2">
         <div className="truncate text-xs font-medium text-muted">{label}</div>
         {icon ? <div className="grid size-7 flex-none place-items-center rounded-lg bg-subtle text-muted [&_svg]:size-4">{icon}</div> : null}
