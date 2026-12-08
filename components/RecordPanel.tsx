@@ -91,7 +91,7 @@ function WeekTicks({ view, week, method, date }: { view: View; week: number; met
           const have = paidAmt(m, week);
           return (
             <label key={m.id}
-              className="flex cursor-pointer items-center gap-3 rounded-xl border border-line bg-surface p-3 transition-colors hover:bg-subtle has-checked:border-in has-checked:bg-in-soft">
+              className="flex cursor-pointer items-center gap-3 rounded-[12px] border border-transparent bg-bg p-3 transition-colors active:opacity-70 has-checked:border-in/40 has-checked:bg-in-soft">
               <Avatar name={m.name} tone={ticks[m.id] ? "in" : "muted"} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{m.name}</span>
@@ -136,7 +136,7 @@ function PaymentForm({ view }: { view: View }) {
             onChange={(e) => setWeek(Math.min(view.weeks, Math.max(1, Math.trunc(Number(e.target.value) || 1))))} />
         </label>
       </div>
-      <div className="grid grid-cols-2 gap-2 rounded-2xl bg-subtle p-3 text-sm">
+      <div className="grid grid-cols-2 gap-2 rounded-[12px] bg-bg p-3 text-sm">
         <div><div className="text-xs text-muted">Week {week} target</div><div className="num font-bold">GHS {fmtNum(m.weekly)}</div></div>
         <div><div className="text-xs text-muted">Already recorded</div><div className="num font-bold">GHS {fmtNum(already)}</div></div>
       </div>
@@ -192,7 +192,7 @@ function PayoutForm({ view }: { view: View }) {
           {view.turns.map((t) => <option key={t.turn} value={t.turn}>{t.label} · {t.recipient}{t.done ? " · paid" : ""}</option>)}
         </select>
       </label>
-      <div className="rounded-2xl bg-subtle p-3.5">
+      <div className="rounded-[12px] bg-bg p-3.5">
         <div className="flex items-baseline justify-between gap-2 text-sm">
           <span className="font-semibold">{r.recipient} · {r.label}</span>
           <span className="num text-muted">GHS {fmtNum(r.collected)} of {fmtNum(r.net)}</span>
@@ -244,7 +244,7 @@ function PayoutFields({ view, turn: r }: { view: View; turn: View["turns"][numbe
       <p className="caption">GHS {fmtNum(r.remaining)} still owed to {r.recipient}. Enter just what is handed over today; part payments add up.</p>
       <button className="btn primary big wide" disabled={pending} onClick={check}>Save payout</button>
       <Dialog open={confirm} onClose={() => setConfirm(false)} title="Confirm payout">
-        <div className="rounded-2xl bg-subtle p-4 text-center">
+        <div className="rounded-[12px] bg-bg p-4 text-center">
           <div className="text-xs text-muted">{r.recipient} receives</div>
           <div className="num mt-1 text-3xl font-bold tracking-tight">GHS {fmtNum(amt)}</div>
           <div className="mt-1 text-xs text-muted">on {dateLabel}</div>
