@@ -62,7 +62,7 @@ page. It needs one GitHub secret, `BACKUP_DATABASE_URL` (Neon's direct connectio
 | `lib/model.ts` | Every derived figure (weeks, owing, streaks, pools, funded %), ported line for line from `class Group` |
 | `lib/commit.ts` | The old `commit()`: one transaction that bumps `rev` only if it still matches the page, re-checks, writes, logs |
 | `app/actions.ts` | All Server Actions: sign-in, payments, payouts, corrections, settings, swap, rename, passcode, export |
-| `lib/messages.ts` | WhatsApp update, reminder, onboarding, history and receipts |
+| `lib/messages.ts` | WhatsApp update, reminders, onboarding and history |
 | `proxy.ts` + `lib/session.ts` | Signed cookie, 30-minute idle timeout |
 | `app/(app)/*` | Pages (Server Components) · `components/*` forms and dialogs (Client Components) |
 
@@ -74,10 +74,5 @@ page. It needs one GitHub secret, `BACKUP_DATABASE_URL` (Neon's direct connectio
 - **Rename** is a one-row update, because records point at member IDs rather than names.
 - **Cycles**: Settings → Cycles closes a finished cycle and starts the next with the same members. The closed cycle
   is kept in the `Cycle` table as JSON (summary plus every record) and can be downloaded from the same screen.
-- **WhatsApp numbers**: saved per member under Settings → Members. Reminders on Overview and Share, and receipts on
-  Share, then open straight in that member's chat.
+- **WhatsApp numbers**: saved per member under Settings → Members. Reminders on Overview and Share then open straight in that member's chat.
 - **Sign-in lockout** (5 tries, 60 s) is stored in the database, so it holds across devices and server restarts.
-
-## What's new
-
-When the app opens after an update, a "What's new" card lists the changes once on each phone or computer. Every pull request that changes something people will notice adds an entry at the top of `lib/whats-new.ts` with the next id, the date and a few plain sentences.

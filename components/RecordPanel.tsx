@@ -21,7 +21,7 @@ export function RecordPanel({ view, payments, payouts }: { view: View; payments:
   const [mode, setMode] = useState<Mode>("This week");
   return (
     <div className="stack">
-      <PageHead title="Record" sub="Contributions, payouts and corrections. Every save is logged with your name." />
+      <PageHead title="Record" />
       <div className="seg" role="group" aria-label="What to record">
         {MODES.map((m) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
@@ -171,7 +171,7 @@ function PaymentFields({ view, member, week, suggested }: { view: View; member: 
       {split.length > 1 && (
         <p className="note info">
           <Icon name="calendar" />
-          <span>Covers weeks {weekList(split.map((x) => x.week))}: {split.map((x) => `wk ${x.week} GHS ${fmtNum(x.amount)}`).join(", ")}. Each week gets its own receipt.</span>
+          <span>Covers weeks {weekList(split.map((x) => x.week))}: {split.map((x) => `wk ${x.week} GHS ${fmtNum(x.amount)}`).join(", ")}.</span>
         </p>
       )}
       <button className="btn primary big wide" disabled={pending} onClick={() => {
@@ -241,7 +241,7 @@ function PayoutFields({ view, turn: r }: { view: View; turn: View["turns"][numbe
         <MethodSelect value={method} onChange={setMethod} />
         <label className="field"><span>Reference</span><input className="input" value={reference} onChange={(e) => setReference(e.target.value)} placeholder="Optional" maxLength={120} /></label>
       </div>
-      <p className="caption">GHS {fmtNum(r.remaining)} still owed to {r.recipient}. Enter just what is handed over today; part payments add up.</p>
+      <p className="caption">GHS {fmtNum(r.remaining)} still owed to {r.recipient}. Part payments add up.</p>
       <button className="btn primary big wide" disabled={pending} onClick={check}>Save payout</button>
       <Dialog open={confirm} onClose={() => setConfirm(false)} title="Confirm payout">
         <div className="rounded-[12px] bg-bg p-4 text-center">

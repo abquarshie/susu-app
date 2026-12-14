@@ -24,7 +24,7 @@ export function SettingsPanel({ view, who, settings, activity, cycles, section }
   const [sec, setSec] = useState<Sec>((SECTIONS as readonly string[]).includes(section ?? "") ? (section as Sec) : "Group");
   return (
     <div className="stack">
-      <PageHead title="Settings" sub="Cycle rules, members, the activity log and your account." />
+      <PageHead title="Settings" />
       <div className="seg" role="group" aria-label="Settings sections">
         {SECTIONS.map((s) => <button key={s} type="button" aria-pressed={sec === s} onClick={() => setSec(s)}>{s}</button>)}
       </div>
@@ -71,14 +71,14 @@ function GroupSettings({ view, s }: { view: View; s: Settings }) {
 
   return (
     <>
-      <SubHead title="Cycle" text="Changing the start date or the order moves payout dates; history is kept." />
+      <SubHead title="Cycle" />
       <div className="form-grid three">
         <label className="field"><span>Start date</span><input className="input" type="date" value={start} onChange={(e) => setStart(e.target.value)} /></label>
         <label className="field"><span>Monthly contribution (GHS)</span><input className="input" type="number" min={0} step={50} value={base} onChange={(e) => setBase(e.target.value)} /></label>
         <label className="field"><span>Admin fee (%)</span><input className="input" type="number" min={0} max={100} step={0.5} value={fee} onChange={(e) => setFee(e.target.value)} /></label>
       </div>
       <label className="field"><span>Members, in payout order</span><textarea className="input" value={names} onChange={(e) => setNames(e.target.value)} />
-        <span className="caption font-normal">Comma-separated. Turns with a payout recorded are locked. To fix a spelling, use Rename under Members.</span>
+        <span className="caption font-normal">Comma-separated, in payout order.</span>
       </label>
       <div className="flex justify-end"><button className="btn primary w-full sm:w-auto sm:px-6" disabled={pending} onClick={onSave}>{pending ? "Saving…" : "Save changes"}</button></div>
       <Dialog open={!!confirm} onClose={() => setConfirm(null)} title="Change the cycle?">
@@ -100,7 +100,7 @@ function MemberSettings({ view }: { view: View }) {
 
   return (
     <>
-      <SubHead title="Members" text="Edit a member's monthly amount or WhatsApp number, or enter the week they left the group. Leaving keeps their history and turn; they stop owing after that week. With a number saved, reminders and receipts open straight in that member's chat." />
+      <SubHead title="Members" text="Monthly amount, WhatsApp number, and the week a member left (they stop owing after it)." />
       <div className="table-wrap">
         <table className="table">
           <thead><tr><th>Member</th><th>Monthly (GHS)</th><th>WhatsApp number</th><th>Left in week</th></tr></thead>
@@ -185,7 +185,7 @@ function RenameDialog({ open, onClose, view }: { open: boolean; onClose: () => v
   const { run, pending } = useAction();
   return (
     <Dialog open={open} onClose={onClose} title="Rename member">
-      <p className="caption">Fixes a spelling. Payments, receipts, tier and payouts all stay with the member.</p>
+      <p className="caption">Fixes a spelling. Payments and payouts stay with the member.</p>
       <label className="field"><span>Member</span><select className="input" value={id} onChange={(e) => setId(e.target.value)}>
           {view.members.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
         </select>
@@ -296,7 +296,7 @@ function ActivityLog({ rows }: { rows: Act[] }) {
   if (!rows.length) return <p className="caption">Nothing has been recorded yet.</p>;
   return (
     <>
-      <SubHead title="Activity" text="Every change, newest first, with who made it." />
+      <SubHead title="Activity" />
       <ol className="m-0 list-none p-0">
         {rows.map((r) => (
           <li key={r.id} className="list-row items-start">
@@ -337,8 +337,7 @@ function DataSection() {
     <>
       <SubHead title="Backups" />
       <p className="caption">
-        Every save is a single database transaction, and Neon keeps a restore history of the whole database (how far back
-        depends on your Neon plan). For a copy you hold yourself, download everything as JSON. The passcode is left out.
+        Download a copy of everything to keep yourself. The passcode is left out.
       </p>
       <div><button className="btn" disabled={busy} onClick={download}><Icon name="download" />{busy ? "Preparing…" : "Download backup (.json)"}</button></div>
     </>
@@ -353,13 +352,13 @@ function Account({ view, who }: { view: View; who: string }) {
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-bg p-3.5">
         <div className="flex min-w-0 items-center gap-3">
           <Avatar name={who} />
-          <div className="min-w-0"><div className="truncate font-semibold">Signed in as {who}</div><div className="caption">Revision {view.rev}</div></div>
+          <div className="min-w-0"><div className="truncate font-semibold">Signed in as {who}</div><div className="caption">Group admin</div></div>
         </div>
         <form action={signOut}><button className="btn"><Icon name="logout" />Sign out</button></form>
       </div>
-      <SubHead title="Appearance" text="Auto follows your phone's light or dark setting. Your choice is saved on this device." />
+      <SubHead title="Appearance" />
       <ThemePicker className="sm:max-w-sm" />
-      <SubHead title="Change passcode" text="Shared by every admin. At least 8 characters." />
+      <SubHead title="Change passcode" text="At least 8 characters." />
       <div className="form-grid three">
         <label className="field"><span>Current passcode</span><input className="input" type="password" autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} /></label>
         <label className="field"><span>New passcode</span><input className="input" type="password" autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} placeholder="At least 8 characters" /></label>

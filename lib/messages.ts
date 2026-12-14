@@ -1,6 +1,6 @@
 // WhatsApp-ready messages, worded exactly as in the Streamlit app.
 import { fmtNum, formatDate } from "./format";
-import type { Group, PaymentRec, PayoutRec } from "./model";
+import type { Group } from "./model";
 
 export function exportWeekly(g: Group): string {
   const out = [
@@ -61,18 +61,6 @@ export function exportHistory(g: Group): string {
     out.push("");
   }
   return out.join("\n");
-}
-
-export function receiptText(tx: PaymentRec, member: string): string {
-  return `🧾 *SUSU PAYMENT RECEIPT*\n\nMember: *${member}*\nWeek: *${String(tx.week).padStart(2, "0")}*\n` +
-    `Amount: *GHS ${fmtNum(tx.amount)}*\nMethod: ${tx.method || "—"}\nReference: ${tx.reference || "—"}\n` +
-    `Date: ${tx.paidOn || "—"}\nRecorded by: ${tx.recordedBy || "—"}\nReceipt ID: ${tx.id}\n\nThank you for your contribution 🙏`;
-}
-
-export function payoutReceiptText(p: PayoutRec, recipient: string): string {
-  return `🧾 *SUSU PAYOUT RECEIPT*\n\nRecipient: *${recipient}*\nTurn: *Turn ${p.turn}*\n` +
-    `Amount: *GHS ${fmtNum(p.amount)}*\nMethod: ${p.method || "—"}\nReference: ${p.reference || "—"}\n` +
-    `Date: ${p.paidOn || "—"}\nRecorded by: ${p.recordedBy || "—"}\nReceipt ID: ${p.id}`;
 }
 
 /** A personal reminder for one member who is behind, sent straight to their WhatsApp. */
