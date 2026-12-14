@@ -46,7 +46,7 @@ export function SharePanel({ messages }: { messages: Message[] }) {
           </div>
         </div>
         {items.length > 1 && (
-          <label className="field"><span>{group === "Personal reminder" ? "Member" : "Receipt"}</span>
+          <label className="field"><span>Member</span>
             <select className="input" value={idx} onChange={(e) => setIdx(Number(e.target.value))}>
               {items.map((m, i) => <option key={m.file} value={i}>{m.label}</option>)}
             </select>

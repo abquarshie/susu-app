@@ -5,7 +5,8 @@ import { EPS, dayDiff, fmtNum, formatDate, formatShort, money, plural, waLink, w
 import { memberReminder } from "@/lib/messages";
 import { CountCashButton } from "@/components/CountCash";
 import { Icon } from "@/components/icons";
-import { Avatar, Bar, Kpi, PageHead, Pill } from "@/components/ui";
+import { Rotation, type TurnRowView } from "@/components/Rotation";
+import { Avatar, PageHead, Pill } from "@/components/ui";
 
 export default async function OverviewPage() {
   const [{ g }, lastCount] = await Promise.all([
@@ -30,10 +31,19 @@ export default async function OverviewPage() {
   const paidCount = g.schedule.filter((r) => r.done).length;
   const payoutShort = !!nt && nt.funded < nt.net - EPS && nt.days != null && nt.days <= 14;
   const [whole, cents] = fmtNum(g.cashHeld).split(".");
+  const rotation: TurnRowView[] = g.schedule.map((r) => {
+    const part = !r.done && r.collected > 0;
+    const overdue = !r.done && r.days == null;
+    return {
+      turn: r.index + 1, recipient: r.recipient, exited: r.exited, done: r.done, partPaid: part, isNext: r === nt, overdue,
+      pct: r.pctCollected, amount: `GHS ${fmtNum(part ? r.remaining : r.net)}`, amountTone: part ? "warn" : undefined,
+      foot: (part ? "left to pay · " : "") + (overdue ? `due ${formatShort(r.date)}` : formatShort(r.date)),
+    };
+  });
 
   return (
     <div className="stack">
-      <PageHead title="Overview" sub={`Week ${g.week} of ${g.weeks} · ${plural(g.n, "member")} in the rotation`} />
+      <PageHead title="Overview" />
 
       <section className="hero">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -47,14 +57,14 @@ export default async function OverviewPage() {
           <span className="text-4xl md:text-5xl">{whole}</span>
           {cents && <span className="text-2xl text-white/70 md:text-3xl">.{cents}</span>}
         </div>
-        <div className="mt-2 min-h-5 text-sm">
-          {Math.abs(change) >= EPS ? (
+        {Math.abs(change) >= EPS && (
+          <div className="mt-2 text-sm">
             <span className={`inline-flex items-center gap-1 font-semibold ${change > 0 ? "text-emerald-300" : "text-rose-300"}`}>
               <Icon name={change > 0 ? "up" : "down"} className="size-4" />
               {change > 0 ? "+" : "−"}GHS {fmtNum(Math.abs(change))} this week
             </span>
-          ) : <span className="text-white/60">No change since last week</span>}
-        </div>
+          </div>
+        )}
 
         <div className="mt-5 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           <Link href="/record" className="btn border-white bg-white text-[#0a5ce0] hover:bg-white/90">
@@ -87,37 +97,29 @@ export default async function OverviewPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
-        <Kpi label="Outstanding" value={`GHS ${fmtNum(g.gap)}`} tone={g.gap > EPS ? "out" : undefined} icon={<Icon name="warning" />}
-          foot={owing.length ? `${plural(owing.length, "member")} behind` : `Everyone paid to week ${g.week}`} />
-        <Kpi label="Next payout" value={nt ? `GHS ${fmtNum(nt.net)}` : "Done"} icon={<Icon name="calendar" />}
-          foot={nt ? <>{nt.recipient} · {nt.days == null ? <span className="text-out">overdue since {formatShort(nt.date)}</span> : formatShort(nt.date)}</> : "Every turn collected"} />
-        <div className="col-span-2 lg:col-span-1">
-          <Kpi label="Payouts made" value={`${paidCount} of ${g.n}`} icon={<Icon name="cash" />}
-            foot={nt ? `${nt.recipient}'s pool is ${nt.pctFunded}% funded` : "Cycle complete"} />
-        </div>
-      </div>
-
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <section className="card">
           <div className="section">
             <h2 className="section-title">Needs attention</h2>
             {(owing.length > 0 || payoutShort) && <Pill tone="out">{owing.length + (payoutShort ? 1 : 0)}</Pill>}
           </div>
-          {owing.map((r) => (
+          {owing.slice(0, 4).map((r) => (
             <div className="list-row" key={r.id}>
               <Avatar name={r.member} tone="out" />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-semibold">{r.member}</div>
-                <div className="text-xs text-muted">{r.streak >= 2 ? `${r.streak} weeks behind` : "Behind this week"}</div>
+                <div className="text-xs text-muted">{r.streak >= 2 ? `${r.streak} wks behind` : "This week"}</div>
               </div>
               <span className="num text-sm font-semibold text-out">GHS {fmtNum(r.owing)}</span>
               <a className="btn !min-h-9 !px-3 text-[13px]" href={waLink(g.member(r.id)?.phone, memberReminder(g, r.id))} target="_blank"
                 rel="noopener noreferrer" title={waNumber(g.member(r.id)?.phone) ? `WhatsApp ${r.member}` : "No phone saved: pick the chat in WhatsApp"}>
-                <Icon name="chat" />Remind
+                <Icon name="chat" /><span className="max-sm:sr-only">Remind</span>
               </a>
             </div>
           ))}
+          {owing.length > 4 && (
+            <Link href="/members" className="btn ghost mt-1 w-full">+{owing.length - 4} more on Members</Link>
+          )}
           {payoutShort && (
             <div className="list-row">
               <span className="avatar muted [&_svg]:size-[18px]" aria-hidden><Icon name="calendar" /></span>
@@ -137,51 +139,7 @@ export default async function OverviewPage() {
           )}
         </section>
 
-        <details className="card" open>
-          <summary>
-            <span className="flex-1">Rotation</span>
-            <span className="section-aside">{paidCount} of {g.n} paid</span>
-          </summary>
-          <ol className="m-0 grid list-none gap-0 p-0">
-            {g.schedule.map((r) => {
-              const isNext = r === nt;
-              return (
-                <li key={r.turn} className={`list-row ${isNext ? "-mx-2 rounded-xl border-b-0 bg-brand-soft/60 px-2" : ""}`}>
-                  <span className={`grid size-9 flex-none place-items-center rounded-full text-[13px] font-bold ${r.done ? "bg-in-soft text-in" : isNext ? "bg-brand text-on-brand" : "bg-subtle text-muted"}`}>
-                    {r.done ? <Icon name="check" className="size-[18px]" /> : r.index + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="truncate text-sm font-semibold">{r.recipient}{r.exited && " (left)"}</span>
-                      {r.done ? <Pill tone="in">Paid</Pill>
-                        : r.collected > 0 ? <Pill tone="warn">Part paid</Pill>
-                        : isNext ? <Pill tone="accent">Next</Pill>
-                        : null}
-                    </div>
-                    <div className="mt-1.5 flex items-center gap-2.5">
-                      <div className="flex-1"><Bar pct={r.pctCollected} tone={r.done ? "in" : undefined} label={`${r.recipient} collected`} /></div>
-                      <span className="num w-9 text-right text-xs text-muted">{r.pctCollected}%</span>
-                    </div>
-                  </div>
-                  <div className="flex-none text-right">
-                    {/* part paid: just what is still to pay them */}
-                    {!r.done && r.collected > 0 ? (
-                      <>
-                        <div className="num text-sm font-semibold text-warn">GHS {fmtNum(r.remaining)}</div>
-                        <div className="text-xs text-muted">left to pay · {formatShort(r.date)}</div>
-                      </>
-                    ) : (
-                      <>
-                        <div className="num text-sm font-semibold">GHS {fmtNum(r.net)}</div>
-                        <div className="text-xs text-muted">{formatShort(r.date)}</div>
-                      </>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-        </details>
+        <Rotation rows={rotation} paid={paidCount} />
       </div>
     </div>
   );

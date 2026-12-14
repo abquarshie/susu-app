@@ -184,8 +184,8 @@ export async function savePayment(rev: number, input: {
         type: "payment", text: `Payment received: ${m.name} · Week${parts > 1 ? "s" : ""} ${weeks} · GHS ${fmtNum(amount)}`, detail,
       };
     });
-    const where = parts > 1 ? `It was spread over ${parts} weeks; the receipts are under Share.` : "Its receipt is under Share.";
-    return res.ok ? { ...res, message: `Payment saved for ${name}. ${where}` } : res;
+    const where = parts > 1 ? ` It was spread over ${parts} weeks.` : "";
+    return res.ok ? { ...res, message: `Payment saved for ${name}.${where}` } : res;
   });
 }
 
@@ -379,7 +379,7 @@ export async function renameMember(rev: number, memberId: string, newName: strin
       if (g.members.some((x) => x.id !== m.id && x.name.toLowerCase() === clean.toLowerCase()))
         throw new Refused(`There is already a member called ${clean}.`);
       await tx.member.update({ where: { id: m.id }, data: { name: clean } });
-      return { type: "setting", text: `Member renamed: ${m.name} → ${clean}`, detail: ["payments, receipts, tier and payouts follow the member automatically"] };
+      return { type: "setting", text: `Member renamed: ${m.name} → ${clean}`, detail: ["payments, tier and payouts follow the member automatically"] };
     });
     return res.ok ? { ...res, message: `${old} renamed to ${clean}` } : res;
   });

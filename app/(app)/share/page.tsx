@@ -1,7 +1,6 @@
 import { loadGroup } from "@/lib/data";
-import { exportHistory, exportOnboarding, exportReminder, exportWeekly, memberReminder, payoutReceiptText, receiptText } from "@/lib/messages";
+import { exportHistory, exportOnboarding, exportReminder, exportWeekly, memberReminder } from "@/lib/messages";
 import { fmtNum } from "@/lib/format";
-import { namedPayments, namedPayouts } from "@/lib/view";
 import { SharePanel, type Message } from "@/components/SharePanel";
 import { PageHead } from "@/components/ui";
 
@@ -18,20 +17,10 @@ export default async function SharePage() {
     })),
     { group: "Onboarding details", label: "Onboarding details", text: exportOnboarding(g), file: `Susu_Onboarding_details_${wk}.txt` },
     { group: "Contribution history", label: "Contribution history", text: exportHistory(g), file: `Susu_Contribution_history_${wk}.txt` },
-    ...namedPayments(g).slice(0, 20).map((p) => ({
-      group: "Payment receipt",
-      label: `${p.member} · Wk ${p.week} · GHS ${fmtNum(p.amount)}${p.status !== "COMPLETED" ? " · reversed" : ""}`,
-      text: receiptText(p, p.member), file: `Receipt_${p.id}.txt`, phone: phone(p.memberId), to: p.member,
-    })),
-    ...namedPayouts(g).slice(0, 20).map((p) => ({
-      group: "Payout receipt",
-      label: `${p.recipient} · Turn ${p.turn} · GHS ${fmtNum(p.amount)}${p.status !== "ACTIVE" ? " · reversed" : ""}`,
-      text: payoutReceiptText(p, p.recipient), file: `Payout_${p.id}.txt`, phone: phone(p.memberId), to: p.recipient,
-    })),
   ];
   return (
     <div className="stack">
-      <PageHead title="Share" sub="Ready-made WhatsApp messages and receipts for the group." />
+      <PageHead title="Share" />
       <SharePanel messages={messages} />
     </div>
   );

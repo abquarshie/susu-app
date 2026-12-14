@@ -7,7 +7,7 @@ import { LoginForm } from "./LoginForm";
 const POINTS = [
   ["cash", "Track every weekly contribution"],
   ["calendar", "Know who collects next, and when"],
-  ["share", "Send updates and receipts to WhatsApp"],
+  ["share", "Send updates and reminders to WhatsApp"],
 ] as const;
 
 export const metadata: Metadata = { title: "Sign in" };
